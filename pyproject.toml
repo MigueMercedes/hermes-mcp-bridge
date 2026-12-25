@@ -1,0 +1,24 @@
+[project]
+name = "hermes-mcp-bridge"
+version = "0.1.0"
+description = "Remote MCP server that lets Claude talk with a Hermes agent running on your own machine."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Miguel Mercedes" }]
+dependencies = ["mcp>=2.3,<3", "pydantic>=2", "starlette", "uvicorn>=0.30", "websockets>=17.1"]
+
+[project.scripts]
+hermes-mcp-bridge = "hermes_mcp_bridge.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest", "httpx", "python-multipart"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]

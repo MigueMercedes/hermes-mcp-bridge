@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Made-up credentials the reply guard must catch"
+paths = ["tests/test_bridge\\.py", "tests/fakes\\.py"]
